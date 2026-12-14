@@ -1,0 +1,18 @@
+{
+  "classification": "healthy",
+  "consecutive_host_down": 0,
+  "evidence": {
+    "app": [
+      {
+        "detail": "",
+        "status": 200,
+        "url": "https://code.oltrian.com/"
+      }
+    ],
+    "ssh22": false,
+    "ssh_detail": "not-probed"
+  },
+  "last_checked_at": "2026-12-14T03:11:40Z",
+  "last_healthy_at": "2026-12-14T03:11:40Z",
+  "reboots": []
+}

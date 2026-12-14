@@ -1,0 +1,57 @@
+name: External VPS recovery
+
+on:
+  schedule:
+    # GitHub may delay scheduled runs under load; the monitor requires three
+    # consecutive host-down checks before any reboot, so delay alone cannot
+    # trigger a reboot. Schedules run only from the default branch.
+    - cron: "2-57/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run classification only; never reboot"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: external-vps-recovery
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install probe tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq netcat-openbsd
+
+      - name: Run external recovery monitor
+        env:
+          LEASEWEB_API_KEY: ${{ secrets.LEASEWEB_API_KEY }}
+          LEASEWEB_INSTANCE_ID: ${{ secrets.LEASEWEB_INSTANCE_ID }}
+          RECOVERY_WEBHOOK_URL: ${{ secrets.RECOVERY_WEBHOOK_URL }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 scripts/recovery_monitor.py --classify-only
+          else
+            python3 scripts/recovery_monitor.py
+          fi
+
+      - name: Persist off-VPS incident state
+        if: always()
+        run: |
+          git config user.name "oltrian-external-recovery"
+          git config user.email "recovery@users.noreply.github.com"
+          git add state/recovery-state.json state/incidents.jsonl
+          if git diff --cached --quiet; then
+            echo "No state change."
+          else
+            git commit -m "recovery monitor: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push
+          fi
