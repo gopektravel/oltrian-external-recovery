@@ -6,6 +6,11 @@ on:
     # consecutive host-down checks before any reboot, so delay alone cannot
     # trigger a reboot. Schedules run only from the default branch.
     - cron: "2-57/5 * * * *"
+  # External driver fallback: any scheduler (e.g. cron-job.org free tier)
+  # can POST a repository_dispatch of type recovery-tick every 5 minutes to
+  # guarantee cadence even if GitHub delays/drops scheduled runs.
+  repository_dispatch:
+    types: [recovery-tick]
   workflow_dispatch:
     inputs:
       dry_run:
