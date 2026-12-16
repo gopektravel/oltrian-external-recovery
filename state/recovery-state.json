@@ -12,7 +12,7 @@
     "ssh22": false,
     "ssh_detail": "not-probed"
   },
-  "last_checked_at": "2026-12-16T18:03:00Z",
-  "last_healthy_at": "2026-12-16T18:03:00Z",
+  "last_checked_at": "2026-12-16T23:58:10Z",
+  "last_healthy_at": "2026-12-16T23:58:10Z",
   "reboots": []
 }
