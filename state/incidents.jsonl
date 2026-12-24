@@ -39,3 +39,4 @@
 {"at": "2026-12-23T17:31:11Z", "classification": "healthy", "event": "healthy", "evidence": {"app": [{"detail": "", "status": 200, "url": "https://code.oltrian.com/"}], "ssh22": false, "ssh_detail": "not-probed"}}
 {"at": "2026-12-23T22:08:15Z", "classification": "app_down_host_up", "event": "app_down_host_up", "evidence": {"app": [{"detail": "TimeoutError:The read operation timed out", "status": null, "url": "https://code.oltrian.com/"}], "ssh22": true, "ssh_detail": "nc_rc=0"}}
 {"at": "2026-12-24T02:36:43Z", "classification": "healthy", "event": "healthy", "evidence": {"app": [{"detail": "", "status": 200, "url": "https://code.oltrian.com/"}], "ssh22": false, "ssh_detail": "not-probed"}}
+{"at": "2026-12-24T09:21:49Z", "classification": "healthy", "event": "healthy", "evidence": {"app": [{"detail": "", "status": 200, "url": "https://code.oltrian.com/"}], "ssh22": false, "ssh_detail": "not-probed"}}
