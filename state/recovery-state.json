@@ -1,18 +1,18 @@
 {
-  "classification": "app_down_host_up",
+  "classification": "healthy",
   "consecutive_host_down": 0,
   "evidence": {
     "app": [
       {
-        "detail": "TimeoutError:The read operation timed out",
-        "status": null,
+        "detail": "",
+        "status": 200,
         "url": "https://code.oltrian.com/"
       }
     ],
-    "ssh22": true,
-    "ssh_detail": "nc_rc=0"
+    "ssh22": false,
+    "ssh_detail": "not-probed"
   },
-  "last_checked_at": "2026-12-23T22:08:15Z",
-  "last_healthy_at": "2026-12-23T17:31:11Z",
+  "last_checked_at": "2026-12-24T02:36:43Z",
+  "last_healthy_at": "2026-12-24T02:36:43Z",
   "reboots": []
 }
