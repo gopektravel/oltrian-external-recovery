@@ -1,6 +1,6 @@
 {
   "classification": "host_down",
-  "consecutive_host_down": 1,
+  "consecutive_host_down": 2,
   "evidence": {
     "app": [
       {
@@ -12,7 +12,7 @@
     "ssh22": false,
     "ssh_detail": "nc_rc=1"
   },
-  "last_checked_at": "2026-12-26T18:57:04Z",
+  "last_checked_at": "2026-12-26T22:40:14Z",
   "last_healthy_at": "2026-12-26T14:14:50Z",
   "reboots": []
 }
