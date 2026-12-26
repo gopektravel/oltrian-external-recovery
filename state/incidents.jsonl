@@ -49,3 +49,4 @@
 {"at": "2026-12-26T01:03:10Z", "classification": "healthy", "event": "healthy", "evidence": {"app": [{"detail": "", "status": 200, "url": "https://code.oltrian.com/"}], "ssh22": false, "ssh_detail": "not-probed"}}
 {"at": "2026-12-26T07:12:25Z", "classification": "healthy", "event": "healthy", "evidence": {"app": [{"detail": "", "status": 200, "url": "https://code.oltrian.com/"}], "ssh22": false, "ssh_detail": "not-probed"}}
 {"at": "2026-12-26T14:14:50Z", "classification": "healthy", "event": "healthy", "evidence": {"app": [{"detail": "", "status": 200, "url": "https://code.oltrian.com/"}], "ssh22": false, "ssh_detail": "not-probed"}}
+{"at": "2026-12-26T18:57:04Z", "classification": "host_down", "consecutive_host_down": 1, "event": "host_down_check", "evidence": {"app": [{"detail": "URLError:<urlopen error [Errno 113] No route to host>", "status": null, "url": "https://code.oltrian.com/"}], "ssh22": false, "ssh_detail": "nc_rc=1"}}
